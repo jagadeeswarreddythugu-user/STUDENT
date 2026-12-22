@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AITS College Tirupati - Results</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="college-header">
+        <div class="logo">AITS</div>
+
+        <div>
+            <h1>Annamacharya Institute of Technology & Sciences</h1>
+            <p>Tirupati - Student Results Portal</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="student-card">
+            <h2>Student Details</h2>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter student name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="rollNumber">Roll Number</label>
+                    <input
+                        type="text"
+                        id="rollNumber"
+                        placeholder="Enter roll number"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Course</label>
+                    <select id="course">
+                        <option value="B.Tech - CSE">B.Tech - CSE</option>
+                        <option value="B.Tech - ECE">B.Tech - ECE</option>
+                        <option value="B.Tech - EEE">B.Tech - EEE</option>
+                        <option value="B.Tech - Mechanical">
+                            B.Tech - Mechanical
+                        </option>
+                        <option value="B.Tech - Civil">B.Tech - Civil</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="semester">Semester</label>
+                    <select id="semester">
+                        <option value="Semester 1">Semester 1</option>
+                        <option value="Semester 2">Semester 2</option>
+                        <option value="Semester 3">Semester 3</option>
+                        <option value="Semester 4">Semester 4</option>
+                        <option value="Semester 5">Semester 5</option>
+                        <option value="Semester 6">Semester 6</option>
+                        <option value="Semester 7">Semester 7</option>
+                        <option value="Semester 8">Semester 8</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="marks-card">
+            <h2>Enter Subject Marks</h2>
+            <p class="instruction">
+                Enter marks out of 100. The minimum passing mark is 40.
+            </p>
+
+            <div class="table-wrapper">
+                <table id="marksTable">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Maximum Marks</th>
+                            <th>Marks Obtained</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Mathematics</td>
+                            <td>100</td>
+                            <td>
+                                <input
+                                    class="mark-input"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    placeholder="0-100"
+                                >
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Data Structures</td>
+                            <td>100</td>
+                            <td>
+                                <input
+                                    class="mark-input"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    placeholder="0-100"
+                                >
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Database Management Systems</td>
+                            <td>100</td>
+                            <td>
+                                <input
+                                    class="mark-input"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    placeholder="0-100"
+                                >
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Operating Systems</td>
+                            <td>100</td>
+                            <td>
+                                <input
+                                    class="mark-input"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    placeholder="0-100"
+                                >
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Computer Networks</td>
+                            <td>100</td>
+                            <td>
+                                <input
+                                    class="mark-input"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    placeholder="0-100"
+                                >
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Web Technologies</td>
+                            <td>100</td>
+                            <td>
+                                <input
+                                    class="mark-input"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    placeholder="0-100"
+                                >
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="button-group">
+                <button id="generateButton" type="button">
+                    Generate Result
+                </button>
+
+                <button id="resetButton" class="secondary-button" type="button">
+                    Reset
+                </button>
+            </div>
+        </section>
+
+        <section id="resultSection" class="result-card hidden">
+            <div class="result-heading">
+                <div>
+                    <h2>Semester Result</h2>
+                    <p id="resultStudentDetails"></p>
+                </div>
+
+                <div id="overallStatus" class="overall-status"></div>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="resultTable">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                            <th>Percentage</th>
+                            <th>Grade</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-box">
+                    <span>Total Marks</span>
+                    <strong id="totalMarks">0 / 0</strong>
+                </div>
+
+                <div class="summary-box">
+                    <span>Overall Percentage</span>
+                    <strong id="percentage">0%</strong>
+                </div>
+
+                <div class="summary-box">
+                    <span>Passed Subjects</span>
+                    <strong id="passedCount">0</strong>
+                </div>
+
+                <div class="summary-box">
+                    <span>Failed Subjects</span>
+                    <strong id="failedCount">0</strong>
+                </div>
+            </div>
+
+            <div id="failedSubjectsBox" class="failed-subjects hidden">
+                <h3>Failed Subjects</h3>
+                <ul id="failedSubjectsList"></ul>
+            </div>
+
+            <div id="successMessage" class="success-message hidden">
+                Congratulations! You passed all subjects.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AITS College Tirupati - Results Portal</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
